@@ -1,5 +1,9 @@
 # v1.0.3 申請用スクリーンショット
 
+> **2026-11-28 追記**: キャッチコピー・端末フレーム・ブランドカラー背景を加えた改訂版を
+> `6.9-inch-styled/` `6.3-inch-medium-styled/` に用意した。App Store Connectにはこちらを使う想定。
+> 生成方法・編集方法は `marketing-template/README.md` を参照。このファイル以下は旧・生スクリーンショット版の記録。
+
 ## 仕様
 
 - **1320 × 2868**（iPhone 16 Pro Max / 6.9インチ枠）。App Store Connect にそのまま投稿でき、リサイズ不要
