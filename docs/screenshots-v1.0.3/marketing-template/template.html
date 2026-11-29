@@ -7,189 +7,97 @@
   html,body {
     width:1320px; height:2868px;
     overflow:hidden;
-    background: #0E1B6E;
+    background: linear-gradient(180deg, #1B2E9E 0%, #101D78 100%);
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   }
   .wrap {
     position:relative;
     width:100%; height:100%;
+    overflow:hidden;
     display:flex;
     flex-direction:column;
     align-items:center;
-    overflow:hidden;
   }
-  /* layered background blobs for depth */
-  .blob { position:absolute; border-radius:50%; filter: blur(2px); }
-  .blob-gold {
-    width: 1100px; height:1100px; top:-280px; right:-320px;
-    background: radial-gradient(circle, rgba(249,185,26,0.35) 0%, rgba(249,185,26,0) 70%);
-  }
-  .blob-blue {
-    width: 1300px; height:1300px; bottom:-200px; left:-380px;
-    background: radial-gradient(circle, rgba(70,97,220,0.45) 0%, rgba(70,97,220,0) 70%);
-  }
-  .blob-center {
-    width: 1700px; height:1700px; top:640px; left:50%; transform:translateX(-50%);
-    background: radial-gradient(circle, rgba(249,185,26,0.14) 0%, rgba(249,185,26,0) 65%);
-  }
-  .grain {
-    position:absolute; inset:0;
-    background-image: radial-gradient(rgba(255,255,255,0.05) 1.5px, transparent 1.5px);
-    background-size: 14px 14px;
-    opacity:0.5;
-    mix-blend-mode: overlay;
-  }
-  /* small floating sparkle dots */
-  .dot { position:absolute; border-radius:50%; background: rgba(255,255,255,0.55); }
 
   .copy {
-    position:relative; z-index:3;
+    position:relative; z-index:2;
     width:100%;
     text-align:center;
-    padding: 132px 90px 0 90px;
+    padding: 136px 90px 0 90px;
   }
   .headline {
-    font-size: 104px;
+    font-size: 120px;
     font-weight: 800;
     color: #FFFFFF;
-    line-height: 1.32;
+    line-height: 1.26;
     letter-spacing: -1px;
-    text-shadow: 0 8px 30px rgba(0,0,0,0.25);
   }
   .headline .accent { color: #F9B91A; }
   .subcopy {
-    margin-top: 34px;
-    font-size: 46px;
+    margin-top: 32px;
+    font-size: 50px;
     font-weight: 500;
-    color: rgba(255,255,255,0.72);
+    color: rgba(255,255,255,0.78);
   }
 
-  .stage {
-    position:relative;
-    flex: 1;
-    width: 100%;
-    margin-top: 6px;
-    perspective: 2600px;
-    perspective-origin: 50% 20%;
-  }
-  .device-tilt {
-    position:absolute;
-    z-index:2;
-    top:0; left:50%;
-    height: 1980px;
-    transform-style: preserve-3d;
-    transform: translateX(-50%) rotateY(-6deg) rotateX(1.5deg) rotateZ(0.5deg);
-  }
+  /* device follows normal flow after .copy; bleeds past the canvas edge via .wrap's overflow:hidden */
   .device {
     position:relative;
-    height: 1980px;
-    border-radius: 92px;
-    border: 15px solid #050611;
+    z-index:1;
+    margin-top: 90px;
+    width: 1080px;
+    border-radius: 80px;
+    border: 14px solid #06070d;
     overflow:hidden;
     background:#000;
-    box-shadow:
-      0 30px 50px rgba(0,0,0,0.35),
-      60px 110px 160px rgba(3,6,40,0.55),
-      -10px 0 60px rgba(249,185,26,0.10),
-      0 0 0 3px rgba(255,255,255,0.07) inset;
+    box-shadow: 0 40px 90px rgba(5,10,50,0.40);
+    flex-shrink: 0;
   }
   .device img {
     display:block;
-    height:100%;
-    width:auto;
-  }
-  /* glass highlight sweeping across the bezel */
-  .sheen {
-    position:absolute; inset:0;
-    background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 18%, rgba(255,255,255,0) 32%);
-    pointer-events:none;
-  }
-  /* contact shadow on the ground */
-  .contact-shadow {
-    position:absolute;
-    top: 1960px;
-    left: 50%;
-    transform: translateX(-46%);
-    width: 760px;
-    height: 120px;
-    background: radial-gradient(ellipse at center, rgba(3,6,30,0.55) 0%, rgba(3,6,30,0) 72%);
-    filter: blur(6px);
-    z-index:1;
+    width:100%;
+    height:auto;
   }
 
-  /* floating feature card */
-  .float-card {
+  /* circular callout bubble, overlapping the device on purpose (Zaim-style) */
+  .bubble {
     position:absolute;
-    z-index:4;
-    background: #FFFFFF;
-    border-radius: 34px;
-    box-shadow: 0 30px 60px rgba(5,10,50,0.35);
-    padding: 30px 40px;
+    z-index:3;
+    top: {{BUBBLE_TOP}}px;
+    right: 90px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: #FBF3DD;
+    box-shadow: 0 28px 56px rgba(5,10,50,0.38);
     display:flex;
     align-items:center;
-    gap:20px;
-    transform: rotateZ(-3deg);
+    justify-content:center;
+    text-align:center;
+    padding: 32px;
+    transform: rotateZ(-4deg);
   }
-  .float-card.top {
-    top: 70px;
-    right: 26px;
-  }
-  .float-card .emoji { font-size:56px; line-height:1; }
-  .float-card .label {
-    font-size: 36px;
-    font-weight:700;
-    color:#15298C;
-    line-height:1.25;
-    text-align:left;
-  }
-  .float-card .label .sub {
-    display:block;
-    font-size:26px;
-    font-weight:500;
-    color:#8089B3;
-    margin-top:4px;
-  }
-
-  .float-pill {
-    position:absolute;
-    z-index:0;
-    left: 36px;
-    top: 760px;
-    background: linear-gradient(135deg, #F9B91A, #F3940A);
-    border-radius: 999px;
-    padding: 24px 44px;
-    font-size: 38px;
+  .bubble .label {
+    font-size: 52px;
     font-weight: 800;
-    color: #1B2300;
-    box-shadow: 0 24px 50px rgba(243,148,10,0.45);
-    transform: rotateZ(-6deg);
+    color: #15298C;
+    line-height: 1.3;
   }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="blob blob-gold"></div>
-    <div class="blob blob-blue"></div>
-    <div class="blob blob-center"></div>
-    <div class="grain"></div>
-
     <div class="copy">
       <div class="headline">{{HEADLINE}}</div>
       <div class="subcopy">{{SUBCOPY}}</div>
     </div>
 
-    <div class="stage">
-      <div class="contact-shadow"></div>
-      <div class="device-tilt">
-        <div class="device">
-          <img src="{{IMG_PATH}}" />
-          <div class="sheen"></div>
-        </div>
-      </div>
-      <div class="float-card top">
-        <div class="emoji">{{CARD_EMOJI}}</div>
-        <div class="label">{{CARD_LABEL}}<span class="sub">{{CARD_SUB}}</span></div>
-      </div>
+    <div class="device">
+      <img src="{{IMG_PATH}}" />
+    </div>
+
+    <div class="bubble">
+      <div class="label">{{BUBBLE_LABEL}}</div>
     </div>
   </div>
 </body>

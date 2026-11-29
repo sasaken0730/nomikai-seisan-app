@@ -1,8 +1,11 @@
 # v1.0.3 申請用スクリーンショット
 
-> **2026-11-28 追記**: キャッチコピー・端末フレーム・ブランドカラー背景を加えた改訂版を
-> `6.9-inch-styled/` `6.3-inch-medium-styled/` に用意した。App Store Connectにはこちらを使う想定。
-> 生成方法・編集方法は `marketing-template/README.md` を参照。このファイル以下は旧・生スクリーンショット版の記録。
+> **2026-11-29 追記**: キャッチコピー・端末フレーム・ブランドカラー背景を加えた改訂版を2パターン用意した。
+> - パターン1(単体フラット×4枚): `6.9-inch-styled/` `6.3-inch-medium-styled/`
+> - パターン2(連結ヒーロー×2枚+単体×3枚、こちらを推奨): `6.9-inch-pattern2/` `6.3-inch-medium-pattern2/`
+>
+> App Store Connectにはパターン2を使う想定。生成方法・編集方法は `marketing-template/README.md` と
+> `marketing-template/pattern2/README.md` を参照。このファイル以下は旧・生スクリーンショット版の記録。
 
 ## 仕様
 
