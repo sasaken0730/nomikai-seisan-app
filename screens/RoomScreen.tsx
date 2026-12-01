@@ -12,12 +12,17 @@ import { updateRoomSaved, saveTemplate, isSettlementComplete } from '../lib/acti
 import { getDeviceId } from '../lib/deviceId'
 import { recordSettlementCompletion } from '../lib/reviewPrompt'
 import { shouldShowFeedbackForm, submitFeedback } from '../lib/feedback'
+import { logAppEvent } from '../lib/appEvents'
 import { Colors } from '../theme/colors'
 
 type Unit = 500 | 1000
 type SaveStatus = 'not_ready' | 'saving' | 'saved' | 'error'
 
 const AUTO_SAVE_DELAY_MS = 3000
+
+// 精算結果をコピーした文章の末尾に入れる出典。
+const APP_NAME = '傾斜精算くん'
+const APP_STORE_URL = 'https://apps.apple.com/jp/app/id6785127232'
 
 // 5段階評価。左から順に rating 1〜5。
 const FEEDBACK_RATINGS = [
@@ -379,6 +384,12 @@ export default function RoomScreen({ navigation, route }: RoomScreenProps) {
       lines.push(`（${events.map((ev) => `${ev.name}：${splitModeLabel(ev)}`).join('、')}）`)
     }
 
+    // LINE に貼られた先で「これ何で計算したの？」に答えられるようにする。
+    // TSV 側（buildResultTsv）には入れない。セルが崩れるため。
+    lines.push('')
+    lines.push(`計算：${APP_NAME}`)
+    lines.push(APP_STORE_URL)
+
     return lines.join('\n')
   }
 
@@ -386,6 +397,7 @@ export default function RoomScreen({ navigation, route }: RoomScreenProps) {
     await Clipboard.setStringAsync(buildResultText())
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
     showToast('コピーしました')
+    logAppEvent('copy_result', { participants: participants.length, events: events.length })
   }
 
   /**
@@ -426,6 +438,7 @@ export default function RoomScreen({ navigation, route }: RoomScreenProps) {
     await Clipboard.setStringAsync(buildResultTsv())
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
     showToast('表としてコピーしました')
+    logAppEvent('copy_table', { participants: participants.length, events: events.length })
   }
 
   // 傾斜パターン比較（manualMode 時は傾斜倍率が効かないので非表示）
